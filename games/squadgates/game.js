@@ -445,7 +445,8 @@ export default {
       // steering (drag + keyboard), limited so the whole formation stays on the lane
       const d = drag.take(), kx = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
       const lim = T.laneHalf - Math.min(R.rx + 0.25, T.laneHalf - 0.4);
-      if (state !== 'dying') sq.tx = clamp(sq.tx + d.dx * T.steer + kx * 9 * dt, -lim, lim);
+      // minus: the camera looks down +z, so world +x is screen-left; a rightward swipe must move the squad right
+      if (state !== 'dying') sq.tx = clamp(sq.tx - d.dx * T.steer - kx * 9 * dt, -lim, lim);
       const px = sq.x;
       sq.x += (sq.tx - sq.x) * Math.min(1, dt * 11);
       sq.vx = (sq.x - px) / Math.max(dt, 1e-4);

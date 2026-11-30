@@ -1,5 +1,5 @@
 // Service worker: precache everything, cache-first, same-origin only (design 5). Bump VERSION on every deploy.
-const VERSION = 5;
+const VERSION = 6;
 const CACHE = `pa-v${VERSION}`;
 importScripts('precache.js');
 

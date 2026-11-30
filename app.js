@@ -75,11 +75,10 @@ function zoomIn({ rect: r, src }) {
 }
 
 function enterFullscreen(orientation) {
-  // Must run inside the tap (a user gesture). iPhone Safari has neither API, so failures fall through to the rotate overlay.
-  const de = document.documentElement;
-  const req = de.requestFullscreen || de.webkitRequestFullscreen;
-  const p = req ? Promise.resolve(req.call(de)).catch(() => {}) : Promise.resolve();
-  p.then(() => screen.orientation?.lock?.(orientation === 'portrait' ? 'portrait' : 'landscape')).catch(() => {});
+  // No requestFullscreen: Chrome answers it with an "exit full screen" notice that covers the bottom of the screen
+  // (and the games' Play buttons). The installed app is already fullscreen via the manifest, so only the orientation
+  // lock is tried; in a browser tab it fails quietly and the rotate overlay asks the player to turn the phone.
+  Promise.resolve().then(() => screen.orientation?.lock?.(orientation === 'portrait' ? 'portrait' : 'landscape')).catch(() => {});
 }
 
 // ---------- Router ----------
